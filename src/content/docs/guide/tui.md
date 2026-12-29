@@ -3,7 +3,7 @@ title: Terminal UI
 description: The interactive view, search screen and graph view.
 ---
 
-`wai tui` opens an interactive view of changes and their evidence.
+Run `wai` with no command in a Git checkout to open the interactive view of changes and their evidence. In a checkout that is not registered yet, a short guided setup runs first (see Getting started). Without a terminal (a pipe or a script), `wai` prints the help instead.
 
 | Key | Action |
 | --- | --- |

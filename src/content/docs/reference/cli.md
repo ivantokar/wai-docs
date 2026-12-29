@@ -29,7 +29,8 @@ Global options: `-C DIR` runs as if started in `DIR`; `-h/--help`; `-V/--version
 | `wai sessions` | Recorded sessions for this checkout. |
 | `wai search [QUERY…] [--group G] [--provider P] [--session S] [--file F] [--kind K] [--from D] [--to D] [--limit N] [--offset N] [--reindex] [--json] [--tui]` | Lexical search over retained evidence. |
 | `wai graph (--file F [--hunk N] \| --event KEY) [--depth N] [--json] [--group G]` | Bounded evidence graph. |
-| `wai tui` | Interactive view. |
+| `wai` | Interactive view; guided setup on first run in a checkout. |
+| `wai init [--yes]` | Guided setup: register, import history, optional live capture. `--yes` registers and imports without prompts and never edits agent configuration. |
 
 ## Groups
 

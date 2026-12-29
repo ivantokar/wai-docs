@@ -32,6 +32,14 @@ Registration is always explicit and per checkout. Wai never reads agent history 
 
 ```sh
 cd path/to/your/repo
+wai
+```
+
+`wai` with no command is the main tool: an interactive view of the changes and their evidence. The first time you run it in a checkout it asks, step by step: register this checkout, import existing Claude Code and Codex history, and (default no) capture new Claude Code sessions live. Nothing is collected before you say yes. To run the same setup again, or without prompts, use `wai init` or `wai init --yes` (registration and import only; it never edits agent configuration).
+
+For scripts and plain output, the commands underneath are available separately:
+
+```sh
 wai register --yes
 wai import          # reads ~/.claude and ~/.codex history for registered checkouts only
 wai changes
