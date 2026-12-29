@@ -1,0 +1,25 @@
+---
+title: Wai
+description: See why the code changed.
+---
+
+Wai is a local-first, terminal-native **Agent Change Inspector**. It links the Git changes in your checkout to the evidence your coding agents (Claude Code and Codex) left behind: prompts, tool calls, reported patches and shell commands.
+
+Wai does not guess. Every claim carries a status:
+
+- **observed**: Wai saw it directly (for example, the hunk's removed and added lines exactly match a recorded edit).
+- **inferred**: derived by a stated rule from provider-reported data. An exact match with a reported patch is still only *inferred*, because the provider did not record before and after file state.
+- **unknown**: nothing in the retained evidence explains the change. Missing evidence is not evidence of absence.
+
+Everything stays on your machine. There is no daemon, no network service and no telemetry.
+
+:::caution[Pre-release]
+Wai is in early implementation. These pages describe behavior that the automated tests exercise. Versions and platforms that were not tested are not claimed; see [Compatibility](./reference/compatibility/).
+:::
+
+## Where to start
+
+- [Getting started](./guide/getting-started/): register a checkout, import history, inspect a change.
+- [Investigating changes](./guide/investigating/): how to read the claims.
+- [Privacy and data](./guide/privacy/): what is stored, and how to pause, clear or remove it.
+- [CLI reference](./reference/cli/).

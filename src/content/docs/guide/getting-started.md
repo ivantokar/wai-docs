@@ -1,0 +1,56 @@
+---
+title: Getting started
+description: Install, register a checkout, import history and inspect a change.
+---
+
+## Prerequisites
+
+- macOS or Linux, and Git on `PATH`.
+- Rust toolchain to build from source (there is no packaged release yet).
+
+```sh
+git clone https://github.com/ivantokar/wai
+cd wai
+cargo build --release
+```
+
+The binary is `target/release/wai`. Put it on your `PATH`.
+
+## First run
+
+Registration is always explicit and per checkout. Wai never reads agent history for a repository you did not register.
+
+```sh
+cd path/to/your/repo
+wai register --yes
+wai import          # reads ~/.claude and ~/.codex history for registered checkouts only
+wai changes
+```
+
+Example, using a small synthetic session in which an agent annotated `add` in `src/calc.py` (output of the real binary; the path is shortened):
+
+```text
+$ wai register --yes
+registered /path/to/repo
+project a3877252-751e-437f-9f6b-69fc6cf413fb
+worktree d19c1979-de4f-4d91-85c9-46f65360f3e2
+
+$ wai import --file session.jsonl
+files 2, new records 12, new events 8, outside registered checkouts (metadata only) 0
+
+$ wai changes
+comparison 39f462be9d513440
+src/calc.py (unstaged)
+  hunk 1 at old line 1 (-1 +1)
+    content_match [observed; exact-lines] exact_removed_added_lines
+        source: claude-code file.edit.completed (toolu_01NgtozfdNy7Hq7TaQE5Csc1)
+    current_attribution [inferred; CP-03] exact_removed_added_lines, provider_reported_patch_not_independent_state
+        source: claude-code file.edit.completed (toolu_01NgtozfdNy7Hq7TaQE5Csc1)
+        prompt: In src/calc.py, add type annotations (a: int, b: int) -> int to the add function using the Edit tool. Change nothing else.
+```
+
+`wai import` is idempotent and incremental: running it again only reads what is new.
+
+## Machine-readable output
+
+`wai changes --json` prints the same comparison as JSON. `wai status` lists registered checkouts.

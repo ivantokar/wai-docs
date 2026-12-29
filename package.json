@@ -1,0 +1,17 @@
+{
+  "name": "wai-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check:commands": "node scripts/check-commands.mjs",
+    "check": "npm run check:commands && npm run build && npm run check:dist"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.5",
+    "astro": "^7.3.5"
+  }
+}
