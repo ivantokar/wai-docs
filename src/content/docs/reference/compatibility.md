@@ -14,4 +14,4 @@ description: Supported platforms and tested versions.
 
 "Supported" means these combinations were exercised by the automated tests. Other versions may work but are not claimed. Performance, memory and hook latency have not been measured, so no such claims are made.
 
-Not available: file-state snapshots, a verification trail, historical state replay, packaged releases.
+Released binaries: macOS arm64, macOS x86_64 (cross-built, not run in CI) and Linux x86_64, ad-hoc signed and not notarized. Not available: file-state snapshots, a verification trail, historical state replay, Linux arm64 and Windows builds.

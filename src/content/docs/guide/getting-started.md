@@ -6,15 +6,25 @@ description: Install, register a checkout, import history and inspect a change.
 ## Prerequisites
 
 - macOS or Linux, and Git on `PATH`.
-- Rust toolchain to build from source (there is no packaged release yet).
+
+## Install
+
+Wai is pre-release. With Homebrew:
+
+```sh
+brew install ivantokar/tap/wai
+wai --version
+```
+
+Or download an archive (macOS arm64 or x86_64, Linux x86_64) from the [releases page](https://github.com/ivantokar/wai/releases) and check it against the `.sha256` file next to it. macOS binaries are ad-hoc signed but not notarized, so a browser download may be blocked by Gatekeeper until you allow it; Homebrew installs are not affected.
+
+To build from source you need a stable Rust toolchain:
 
 ```sh
 git clone https://github.com/ivantokar/wai
 cd wai
-cargo build --release
+cargo build --release   # target/release/wai
 ```
-
-The binary is `target/release/wai`. Put it on your `PATH`.
 
 ## First run
 
