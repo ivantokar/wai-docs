@@ -1,0 +1,70 @@
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Terminal aesthetic: quasi-mono prose (Space Grotesk, derived from Space Mono), true mono for code and CLI. */
+:root {
+  --sl-font: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sl-text-body: 1rem;
+  --sl-line-height: 1.7;
+  --sl-content-width: 46rem;
+  --wai-prompt: "› ";
+}
+
+/* Dark: phosphor on near-black. */
+:root,
+:root[data-theme="dark"] {
+  --sl-color-white: #e6edf3;
+  --sl-color-gray-1: #c9d4dd;
+  --sl-color-gray-2: #a5b3bf;
+  --sl-color-gray-3: #7d8c99;
+  --sl-color-gray-4: #4a5763;
+  --sl-color-gray-5: #232c34;
+  --sl-color-gray-6: #161c22;
+  --sl-color-black: #0c1015;
+  --sl-color-accent-low: #0f2b1d;
+  --sl-color-accent: #1f9d63;
+  --sl-color-accent-high: #5be39a;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: #10161b;
+  --sl-color-gray-1: #1c252d;
+  --sl-color-gray-2: #34424d;
+  --sl-color-gray-3: #5a6975;
+  --sl-color-gray-4: #8996a1;
+  --sl-color-gray-5: #cfd7dd;
+  --sl-color-gray-6: #e9eef1;
+  --sl-color-gray-7: #f4f7f8;
+  --sl-color-black: #fbfcfc;
+  --sl-color-accent-low: #cdeedd;
+  --sl-color-accent: #0a7a47;
+  --sl-color-accent-high: #065a34;
+}
+
+body { font-feature-settings: "ss01", "ss02"; }
+
+/* Text logo: wai_ with a blinking cursor (static for reduced motion). */
+.site-title { display: inline-flex; align-items: baseline; gap: 0; font-family: var(--sl-font-mono); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--sl-color-accent-high); }
+.site-title::after { content: "_"; margin-left: 2px; display: inline-block; animation: wai-blink 1.1s steps(1) infinite; }
+@keyframes wai-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .site-title::after { animation: none; } }
+
+/* Headings read like terminal sections. */
+.sl-markdown-content h1 { font-family: var(--sl-font-mono); letter-spacing: -0.03em; }
+.sl-markdown-content h2::before { content: "## "; color: var(--sl-color-accent); font-family: var(--sl-font-mono); font-weight: 400; }
+.sl-markdown-content h3::before { content: "### "; color: var(--sl-color-gray-4); font-family: var(--sl-font-mono); font-weight: 400; }
+.sl-markdown-content h2 a, .sl-markdown-content h3 a { text-decoration: none; }
+
+/* Inline code and tables. */
+.sl-markdown-content :not(pre) > code { font-family: var(--sl-font-mono); font-size: 0.88em; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); border-radius: 3px; padding: 0.1em 0.35em; color: var(--sl-color-accent-high); }
+.sl-markdown-content table { font-size: 0.92rem; }
+.sl-markdown-content th { font-family: var(--sl-font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sl-color-gray-3); }
+
+/* Sharper, flatter chrome: square-ish corners, hairlines. */
+.sl-markdown-content .starlight-aside { border-radius: 4px; }
+header.header { border-bottom: 1px solid var(--sl-color-gray-5); }
+nav.sidebar a[aria-current="page"] { font-family: var(--sl-font-mono); }
+nav.sidebar a[aria-current="page"]::before { content: var(--wai-prompt); color: var(--sl-color-accent); }
+a { text-underline-offset: 3px; }
+::selection { background: var(--sl-color-accent); color: var(--sl-color-black); }

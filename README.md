@@ -1,6 +1,6 @@
 # Wai documentation
 
-Standalone Astro + Starlight site for [Wai](https://github.com/ivantokar/wai). The specification lives in the Wai GitHub Issues; these pages describe only behavior that Wai's automated tests exercise.
+Standalone Astro + Starlight site with a terminal-style theme (`src/styles/terminal.css`: Space Grotesk for prose, JetBrains Mono for code and CLI, both self-hosted; text logo `wai_`) for [Wai](https://github.com/ivantokar/wai). The specification lives in the Wai GitHub Issues; these pages describe only behavior that Wai's automated tests exercise.
 
 ```sh
 npm ci
