@@ -36,6 +36,6 @@ gap: No before/after file state is recorded, so continuity between the recorded 
 gap: No verification relation is shown: a successful command is not treated as verifying any state.
 ```
 
-Edge kinds: `belongs_to`, `completes`, `same_action`, `targets`, `content_match`, `current_attribution`, `file_candidate`, `task_context`. Each edge keeps its own status and a stated limit. Wai creates no `verifies`, causal or `supersedes` edge. `task_context` only means a prompt was the nearest earlier one in the same session.
+Edge kinds: `belongs_to`, `completes`, `same_action`, `targets`, `content_match`, `current_attribution` (working tree), `historical_candidate` (existing commits, time-restricted), `file_candidate`, `task_context`. Each edge keeps its own status and a stated limit. Wai creates no `verifies`, causal or `supersedes` edge. `task_context` only means a prompt was the nearest earlier one in the same session.
 
 Bounds: depth 1–4 (default 2), at most 100 nodes, 200 edges and 25 relations per node; truncation is reported.
